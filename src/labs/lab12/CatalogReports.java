@@ -12,7 +12,12 @@ public final class CatalogReports {
         Objects.requireNonNull(products, "products");
         // TODO 4: add one getPrice() value per element, rejecting null elements.
         // Keep this generic method signature. Do not add cart quantities.
-        throw new UnsupportedOperationException("TODO: totalUnitPrice");
+        double total = 0.0;
+        for (Product p : products){
+            Objects.requireNonNull(p, "product");
+            total += p.getPrice();
+        }
+        return total;
     }
     /** A second, read-oriented signature: accepts Product elements or a subtype. */
     public static List<String> names(Iterable<? extends Product> products) {

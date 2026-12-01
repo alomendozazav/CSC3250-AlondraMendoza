@@ -13,7 +13,11 @@ public class ItemCatalog<T> implements Iterable<T> {
     private final List<T> items = new ArrayList<>();
     public void add(T item) {
         // TODO 1: reject null, then append. Retain order and duplicates.
-        throw new UnsupportedOperationException("TODO: add");
+        if (item == null){
+            throw new NullPointerException("Item cannot be null");
+        }
+        items.add(item);
+
     }
     public int size() { return items.size(); }
     /** Uses the usual List index range: 0 <= index < size(). */
@@ -28,12 +32,15 @@ public class ItemCatalog<T> implements Iterable<T> {
         private int cursor = 0;
         @Override public boolean hasNext() {
             // TODO 2: only inspect cursor; do not increment it.
-            return false;
+            return snapshot.size() > cursor;
         }
         @Override public T next() {
             // TODO 3: reject exhaustion with NoSuchElementException.
             // Otherwise return the current element and advance exactly once.
-            throw new UnsupportedOperationException("TODO: next");
+            if(!hasNext()){
+                throw new NoSuchElementException();
+            }
+            return snapshot.get(cursor++);
         }
         // Iterator's default remove() throws UnsupportedOperationException.
     }
